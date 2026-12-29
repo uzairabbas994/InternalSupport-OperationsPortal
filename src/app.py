@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import sys
 import streamlit as st
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -13,7 +14,16 @@ from ui.cards_config import CARDS_BY_KEY
 from ui.dynamic_card_page import render_dynamic_card_page, render_role_cards_grid
 from agents.supervisor import run_supervisor
 from ui.theme_styles import apply_portal_styles
+from streamlit.errors import StreamlitSecretNotFoundError
 
+def get_secret(name: str, default: str = "") -> str:
+    try:
+        if name in st.secrets:
+            return str(st.secrets[name])
+    except StreamlitSecretNotFoundError:
+        pass
+    return os.getenv(name, default)
+    
 def handle_card_agent(
     card_key: str, prompt: str, active_user: dict
 ) -> dict:
