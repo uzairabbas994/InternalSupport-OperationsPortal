@@ -7,7 +7,7 @@ from agents.tools import (
     tool_get_human_support,
     tool_get_workloads,
 )
-from config.cards_rbac import is_card_allowed
+from ui.cards_config import is_card_allowed
 from db.queries import append_memory, get_recent_memory
 
 
