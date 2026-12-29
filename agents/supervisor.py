@@ -27,8 +27,8 @@ def _run_policy_agent(
     }
 
   context_block = "\n\n".join(
-      f"}]\n{m['text']}" for m in matches
-  )
+    f"[Source: {m['source']}]\n{m['text']}" for m in matches
+)
   system_prompt = (
       "You are the Policy Guidance Agent. Answer strictly using the provided"
       " policy excerpts. Cite sources inline. If the excerpts do not contain"
