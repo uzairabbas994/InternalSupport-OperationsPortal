@@ -125,4 +125,84 @@ PORTAL_CSS = """
     --portal-badge-border: rgba(2, 132, 199, 0.30);
   }
 }
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"] {
+  background: var(--portal-bg) !important;
+  background-color: var(--portal-bg-fallback) !important;
+  color: var(--portal-text) !important;
+}
+
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4,
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] li,
+[data-testid="stAppViewContainer"] label {
+  color: var(--portal-text) !important;
+}
+
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],
+[data-testid="stAppViewContainer"] small {
+  color: var(--portal-text-muted) !important;
+}
+
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div:first-child {
+  background: var(--portal-sidebar-bg) !important;
+  background-color: var(--portal-sidebar-fallback) !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background: var(--portal-card-bg) !important;
+  background-color: var(--portal-card-fallback) !important;
+  border: 1px solid var(--portal-card-border) !important;
+  border-top: 1.5px solid var(--portal-card-top-highlight) !important;
+  border-left: 1.5px solid var(--portal-card-left-highlight) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--portal-card-shadow) !important;
+  transition: transform 0.24s var(--ease-3d), box-shadow 0.24s var(--ease-3d), border-color 0.22s var(--ease-press) !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+  transform: translateY(-5px) scale(1.01) !important;
+  border-color: var(--portal-card-hover-border) !important;
+  box-shadow: var(--portal-card-hover-shadow) !important;
+}
+
+div.stButton > button,
+[data-testid="stBaseButton-secondary"],
+[data-testid="stBaseButton-primary"] {
+  background: var(--portal-btn-bg) !important;
+  background-color: var(--portal-btn-fallback) !important;
+  color: var(--portal-btn-text) !important;
+  border: 1px solid var(--portal-btn-border) !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--portal-btn-shadow) !important;
+  transition: transform 0.18s var(--ease-3d), box-shadow 0.2s var(--ease-3d), background 0.22s var(--ease-press) !important;
+}
+
+div.stButton > button *,
+[data-testid="stBaseButton-secondary"] *,
+[data-testid="stBaseButton-primary"] * {
+  color: var(--portal-btn-text) !important;
+}
+
+div.stButton > button:hover,
+[data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stBaseButton-primary"]:hover {
+  background: var(--portal-btn-hover-bg) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--portal-btn-hover-shadow) !important;
+}
+</style>
 """
+
+
+def apply_portal_styles() -> None:
+  """Inject dark-first (light secondary) 3D card and button styles."""
+  st.markdown(PORTAL_CSS, unsafe_allow_html=True)
