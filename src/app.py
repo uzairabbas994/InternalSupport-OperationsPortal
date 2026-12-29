@@ -89,6 +89,7 @@ def render_login_view() -> None:
 
 
 def main() -> None:
+  apply_portal_styles()
   keys = bootstrap_backend()
   st.session_state.api_keys = keys
   init_session_state()
