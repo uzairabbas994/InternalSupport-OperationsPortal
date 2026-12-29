@@ -1,19 +1,8 @@
 [theme]
+base = "dark"
 baseRadius = "0.75rem"
 showWidgetBorder = true
 showSidebarBorder = true
-
-[theme.light]
-primaryColor = "#0284C7"
-backgroundColor = "#F0F9FF"
-secondaryBackgroundColor = "#E0F2FE"
-textColor = "#0F172A"
-linkColor = "#0369A1"
-borderColor = "#BAE6FD"
-
-[theme.light.sidebar]
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#E0F2FE"
 
 [theme.dark]
 primaryColor = "#38BDF8"
@@ -26,3 +15,15 @@ borderColor = "#1E3A5F"
 [theme.dark.sidebar]
 backgroundColor = "#061021"
 secondaryBackgroundColor = "#0D2240"
+
+[theme.light]
+primaryColor = "#0284C7"
+backgroundColor = "#F0F9FF"
+secondaryBackgroundColor = "#E0F2FE"
+textColor = "#0F172A"
+linkColor = "#0369A1"
+borderColor = "#BAE6FD"
+
+[theme.light.sidebar]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#E0F2FE"
