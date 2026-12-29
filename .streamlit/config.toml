@@ -17,12 +17,12 @@ secondaryBackgroundColor = "#E0F2FE"
 
 [theme.dark]
 primaryColor = "#38BDF8"
-backgroundColor = "#0B1120"
-secondaryBackgroundColor = "#131C31"
+backgroundColor = "#0B1B33"
+secondaryBackgroundColor = "#13294B"
 textColor = "#F8FAFC"
 linkColor = "#7DD3FC"
-borderColor = "#1E293B"
+borderColor = "#1E3A5F"
 
 [theme.dark.sidebar]
-backgroundColor = "#090E1A"
-secondaryBackgroundColor = "#111A2E"
+backgroundColor = "#061021"
+secondaryBackgroundColor = "#0D2240"
