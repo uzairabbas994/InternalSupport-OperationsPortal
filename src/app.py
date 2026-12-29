@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-
+import streamlit as st
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
   sys.path.insert(0, str(ROOT_DIR))
@@ -8,10 +8,23 @@ if str(ROOT_DIR) not in sys.path:
 from db.database import init_db
 from db.queries import get_user_by_username, list_demo_users
 from db.seed import seed_data
-import streamlit as st
+
 from ui.cards_config import CARDS_BY_KEY
 from ui.dynamic_card_page import render_dynamic_card_page, render_role_cards_grid
+from agents.supervisor import run_supervisor
 
+
+def handle_card_agent(
+    card_key: str, prompt: str, active_user: dict
+) -> dict:
+  session_id = f"user_{active_user['id']}"
+  return run_supervisor(
+      card_key=card_key,
+      prompt=prompt,
+      user=active_user,
+      session_id=session_id,
+      api_keys=st.session_state.get("api_keys"),
+  )
 st.set_page_config(
     page_title="Enterprise AI Knowledge & Operations Portal", layout="wide"
 )
