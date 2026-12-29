@@ -109,6 +109,47 @@ div.stButton > button:active {
     transition: none !important;
   }
 }
+
+/* Light mode card surface slightly brighter than canvas */
+.portal-card-shell {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4F9FF 100%);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow:
+      0 4px 12px rgba(15, 23, 42, 0.06),
+      0 1px 3px rgba(2, 132, 199, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.portal-card-shell:hover {
+  transform: translateY(-3px);
+  border-color: rgba(2, 132, 199, 0.42);
+  box-shadow:
+      0 12px 24px rgba(15, 23, 42, 0.11),
+      0 4px 10px rgba(2, 132, 199, 0.12);
+}
+
+.portal-card-shell:active {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Dark mode card surface slightly lighter than dark canvas */
+@media (prefers-color-scheme: dark) {
+  .portal-card-shell {
+    background: linear-gradient(160deg, #162238 0%, #111A2E 100%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.35),
+        0 1px 3px rgba(56, 189, 248, 0.08);
+  }
+
+  .portal-card-shell:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.48),
+        0 4px 12px rgba(56, 189, 248, 0.14);
+  }
+}
 </style>
 """
 
