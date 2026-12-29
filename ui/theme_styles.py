@@ -10,43 +10,55 @@ PORTAL_CSS = """
   --portal-indigo: #4F46E5;
   --portal-ice: #E0F2FE;
 
-  /* Light mode tokens */
-  --portal-bg: linear-gradient(135deg, #F1F5F9 0%, #E0F2FE 55%, #ECFEFF 100%);
-  --portal-sidebar-bg: linear-gradient(180deg, #E2E8F0 0%, #DBEAFE 100%);
+  /* Default Light Sky-Blue & Crisp White Palette */
+  --portal-bg: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 52%, #E0F2FE 100%);
+  --portal-sidebar-bg: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
   --portal-text: #0F172A;
   --portal-text-muted: #334155;
   --portal-card-bg: linear-gradient(160deg, #FFFFFF 0%, #F0F9FF 100%);
-  --portal-card-border: rgba(2, 132, 199, 0.24);
+  --portal-card-border: rgba(2, 132, 199, 0.22);
   --portal-card-top-highlight: rgba(255, 255, 255, 0.98);
-  --portal-card-left-highlight: rgba(125, 211, 252, 0.80);
-  --portal-card-hover-border: rgba(2, 132, 199, 0.62);
+  --portal-card-left-highlight: rgba(125, 211, 252, 0.78);
+  --portal-card-hover-border: rgba(2, 132, 199, 0.58);
   --portal-card-shadow:
-      0 10px 22px rgba(15, 23, 42, 0.10),
+      0 10px 22px rgba(15, 23, 42, 0.08),
       0 3px 6px rgba(2, 132, 199, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --portal-card-hover-shadow:
-      0 18px 34px rgba(15, 23, 42, 0.14),
-      0 6px 14px rgba(2, 132, 199, 0.18),
+      0 18px 32px rgba(15, 23, 42, 0.12),
+      0 6px 14px rgba(2, 132, 199, 0.16),
       inset 0 1px 0 #FFFFFF;
   --portal-card-active-shadow:
-      0 5px 12px rgba(15, 23, 42, 0.10),
+      0 5px 12px rgba(15, 23, 42, 0.08),
       0 2px 4px rgba(2, 132, 199, 0.12);
+
+  /* Soft sky-blue action button matching Sign Out */
+  --portal-btn-bg: linear-gradient(180deg, #E8F3FC 0%, #DCECF9 100%);
+  --portal-btn-hover-bg: linear-gradient(180deg, #DCECF9 0%, #CBE3F6 100%);
+  --portal-btn-text: #0F172A;
+  --portal-btn-border: rgba(148, 184, 218, 0.65);
+  --portal-btn-shadow:
+      0 4px 10px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --portal-btn-hover-shadow:
+      0 8px 16px rgba(2, 132, 199, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
   --portal-hero-bg: linear-gradient(
       120deg,
-      rgba(2, 132, 199, 0.12),
-      rgba(79, 70, 229, 0.08),
-      rgba(13, 148, 136, 0.12)
+      rgba(255, 255, 255, 0.92),
+      rgba(224, 242, 254, 0.88),
+      rgba(240, 249, 255, 0.92)
   );
-  --portal-hero-border: rgba(2, 132, 199, 0.28);
+  --portal-hero-border: rgba(2, 132, 199, 0.25);
   --portal-badge-bg: linear-gradient(
       90deg,
       rgba(2, 132, 199, 0.14),
-      rgba(13, 148, 136, 0.16)
+      rgba(13, 148, 136, 0.14)
   );
   --portal-badge-text: #0369A1;
-  --portal-badge-border: rgba(2, 132, 199, 0.32);
+  --portal-badge-border: rgba(2, 132, 199, 0.30);
 
-  /* Motion & 3D easing */
   --ease-3d: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -73,6 +85,18 @@ PORTAL_CSS = """
     --portal-card-active-shadow:
         0 6px 14px rgba(0, 0, 0, 0.45),
         0 2px 6px rgba(56, 189, 248, 0.14);
+
+    --portal-btn-bg: linear-gradient(180deg, #1E3354 0%, #162640 100%);
+    --portal-btn-hover-bg: linear-gradient(180deg, #25406A 0%, #1C3050 100%);
+    --portal-btn-text: #F1F5F9;
+    --portal-btn-border: rgba(56, 189, 248, 0.38);
+    --portal-btn-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    --portal-btn-hover-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.48),
+        0 0 12px rgba(56, 189, 248, 0.22);
+
     --portal-hero-bg: linear-gradient(
         120deg,
         rgba(56, 189, 248, 0.14),
@@ -90,6 +114,20 @@ PORTAL_CSS = """
   }
 }
 
+/* Respect explicit Streamlit theme selection when present */
+[data-testid="stAppViewContainer"][data-theme="light"],
+.stApp[data-theme="light"] {
+  --portal-bg: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 52%, #E0F2FE 100%);
+  --portal-sidebar-bg: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+  --portal-text: #0F172A;
+  --portal-text-muted: #334155;
+  --portal-card-bg: linear-gradient(160deg, #FFFFFF 0%, #F0F9FF 100%);
+  --portal-btn-bg: linear-gradient(180deg, #E8F3FC 0%, #DCECF9 100%);
+  --portal-btn-hover-bg: linear-gradient(180deg, #DCECF9 0%, #CBE3F6 100%);
+  --portal-btn-text: #0F172A;
+  --portal-btn-border: rgba(148, 184, 218, 0.65);
+}
+
 @keyframes portalPopIn {
   0% {
     opacity: 0;
@@ -102,19 +140,16 @@ PORTAL_CSS = """
 }
 
 @keyframes badgePulse {
-  0%, 100% {
-    filter: brightness(1);
-  }
-  50% {
-    filter: brightness(1.09);
-  }
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.09); }
 }
 
-/* Main application canvas & typography */
-[data-testid="stAppViewContainer"] {
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"] {
   background: var(--portal-bg) !important;
   color: var(--portal-text) !important;
-  transition: background 0.32s var(--ease-3d), color 0.22s var(--ease-press);
+  transition: background 0.3s var(--ease-3d), color 0.2s var(--ease-press);
 }
 
 [data-testid="stAppViewContainer"] h1,
@@ -122,6 +157,7 @@ PORTAL_CSS = """
 [data-testid="stAppViewContainer"] h3,
 [data-testid="stAppViewContainer"] h4,
 [data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] span,
 [data-testid="stAppViewContainer"] label,
 [data-testid="stAppViewContainer"] .stMarkdown {
   color: var(--portal-text);
@@ -133,13 +169,11 @@ PORTAL_CSS = """
   color: var(--portal-text-muted);
 }
 
-/* Sidebar styling */
 [data-testid="stSidebar"] {
   background: var(--portal-sidebar-bg) !important;
-  transition: background 0.32s var(--ease-3d);
+  transition: background 0.3s var(--ease-3d);
 }
 
-/* Hero banner */
 .portal-hero {
   background: var(--portal-hero-bg);
   border: 1px solid var(--portal-hero-border);
@@ -151,7 +185,6 @@ PORTAL_CSS = """
   animation: portalPopIn 0.42s var(--ease-3d) both;
 }
 
-/* 3D pop-up card container (both custom wrapper and native bordered container) */
 .portal-card-shell,
 [data-testid="stVerticalBlockBorderWrapper"] {
   background: var(--portal-card-bg) !important;
@@ -185,7 +218,6 @@ PORTAL_CSS = """
   box-shadow: var(--portal-card-active-shadow) !important;
 }
 
-/* Role / status pills */
 .portal-badge {
   display: inline-block;
   font-size: 0.72rem;
@@ -199,42 +231,42 @@ PORTAL_CSS = """
   animation: badgePulse 3.2s ease-in-out infinite;
 }
 
-/* Interactive buttons with hover lift & click press */
+/* Card & action buttons matching the Sign Out soft sky-blue style */
 div.stButton > button,
 div.stDownloadButton > button {
-  background: linear-gradient(
-      135deg,
-      var(--portal-cyan) 0%,
-      var(--portal-cyan-deep) 100%
-  ) !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(125, 211, 252, 0.45) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.55) !important;
-  border-radius: 10px !important;
+  background: var(--portal-btn-bg) !important;
+  color: var(--portal-btn-text) !important;
+  border: 1px solid var(--portal-btn-border) !important;
+  border-radius: 12px !important;
   font-weight: 600 !important;
-  box-shadow: 0 5px 12px rgba(2, 132, 199, 0.24) !important;
+  box-shadow: var(--portal-btn-shadow) !important;
   transform: translateY(0) scale(1);
   transition:
+      background 0.2s var(--ease-press),
       transform 0.18s var(--ease-3d),
       box-shadow 0.2s var(--ease-3d),
-      filter 0.18s var(--ease-press) !important;
+      border-color 0.2s var(--ease-press) !important;
+}
+
+div.stButton > button *,
+div.stDownloadButton > button * {
+  color: var(--portal-btn-text) !important;
 }
 
 div.stButton > button:hover,
 div.stDownloadButton > button:hover {
+  background: var(--portal-btn-hover-bg) !important;
+  border-color: rgba(2, 132, 199, 0.55) !important;
   transform: translateY(-2px) !important;
-  filter: brightness(1.06) !important;
-  box-shadow: 0 10px 20px rgba(2, 132, 199, 0.32) !important;
+  box-shadow: var(--portal-btn-hover-shadow) !important;
 }
 
 div.stButton > button:active,
 div.stDownloadButton > button:active {
-  transform: translateY(1px) scale(0.97) !important;
-  filter: brightness(0.96) !important;
-  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.18) !important;
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
 }
 
-/* Dialog / modal pop-up polish */
 [data-testid="stDialog"] [role="dialog"] {
   background: var(--portal-card-bg) !important;
   border: 1px solid var(--portal-card-hover-border) !important;
