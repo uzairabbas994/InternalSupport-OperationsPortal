@@ -2,6 +2,10 @@ from pathlib import Path
 import sys
 import streamlit as st
 
+st.set_page_config(page_title="Internal Support & Operations Portal", layout="wide")
+st.title("Portal Health Check")
+st.write("App loaded successfully.")
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
   sys.path.insert(0, str(ROOT_DIR))
