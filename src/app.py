@@ -126,6 +126,7 @@ def main() -> None:
         card=CARDS_BY_KEY[active_key],
         user=user,
         on_back=clear_card,
+        run_agent_fn=handle_card_agent,
     )
   else:
     st.title("Portal Dashboard")
