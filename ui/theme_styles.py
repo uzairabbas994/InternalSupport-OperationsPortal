@@ -150,6 +150,28 @@ div.stButton > button:active {
         0 4px 12px rgba(56, 189, 248, 0.14);
   }
 }
+
+/* Target native Streamlit bordered card containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background: linear-gradient(160deg, #FFFFFF 0%, #EEF6FF 100%) !important;
+  border: 1px solid rgba(2, 132, 199, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow:
+      0 6px 16px rgba(15, 23, 42, 0.08),
+      0 2px 4px rgba(2, 132, 199, 0.06) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(2, 132, 199, 0.55) !important;
+  box-shadow:
+      0 14px 26px rgba(2, 132, 199, 0.16),
+      0 4px 10px rgba(15, 23, 42, 0.10) !important;
+}
+
 </style>
 """
 
