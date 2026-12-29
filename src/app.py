@@ -31,10 +31,10 @@ def handle_card_agent(
 st.set_page_config(
     page_title="Enterprise AI Knowledge & Operations Portal", layout="wide"
 )
-with st.sidebar:
-  dark_mode = st.toggle(
-      "Dark Theme", value=st.session_state.get("ui_dark_mode", False), key="ui_dark_mode"
-  )
+#with st.sidebar:
+#  dark_mode = st.toggle(
+#      "Dark Theme", value=st.session_state.get("ui_dark_mode", False), key="ui_dark_mode"
+#  )
 
 apply_portal_styles(dark_mode=dark_mode)
 
