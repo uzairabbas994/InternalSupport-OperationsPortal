@@ -1,5 +1,5 @@
 from typing import Any, Callable
-from config.cards_rbac import CardSpec, get_cards_for_role, is_card_allowed
+from ui.cards_config import CardSpec, get_cards_for_role, is_card_allowed
 from db.queries import (
     create_ticket_or_draft,
     find_support_contacts,
