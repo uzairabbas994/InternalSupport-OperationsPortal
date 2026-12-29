@@ -172,6 +172,43 @@ div.stButton > button:active {
       0 4px 10px rgba(15, 23, 42, 0.10) !important;
 }
 
+/* Ensure headings and card text inherit readable contrast */
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] .stMarkdown {
+  transition: color 0.2s ease;
+}
+
+/* Dark mode explicit surface + readable light text */
+@media (prefers-color-scheme: dark) {
+  [data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #0B1120 0%, #0F172A 55%, #082F49 100%) !important;
+    color: #F1F5F9 !important;
+  }
+
+  [data-testid="stSidebar"] {
+    background: #090E1A !important;
+    color: #F1F5F9 !important;
+  }
+
+  [data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(160deg, #162238 0%, #111A2E 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.24) !important;
+    color: #F1F5F9 !important;
+  }
+
+  [data-testid="stVerticalBlockBorderWrapper"] h1,
+  [data-testid="stVerticalBlockBorderWrapper"] h2,
+  [data-testid="stVerticalBlockBorderWrapper"] h3,
+  [data-testid="stVerticalBlockBorderWrapper"] p,
+  [data-testid="stVerticalBlockBorderWrapper"] span,
+  [data-testid="stVerticalBlockBorderWrapper"] label {
+    color: #F1F5F9 !important;
+  }
+}
+
 </style>
 """
 
