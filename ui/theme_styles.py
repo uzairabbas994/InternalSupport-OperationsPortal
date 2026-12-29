@@ -28,9 +28,13 @@ _SHARED_CSS = """
   50% { filter: brightness(1.09); }
 }
 
+/* Force background across full app + main containers */
 .stApp,
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+.main,
+.main .block-container,
 [data-testid="stHeader"] {
   background: var(--portal-bg) !important;
   background-color: var(--portal-bg-fallback) !important;
@@ -38,43 +42,53 @@ _SHARED_CSS = """
   transition: background 0.28s var(--ease-3d), background-color 0.28s var(--ease-3d), color 0.2s var(--ease-press);
 }
 
+/* Force readable text color across headings, paragraphs, captions & markdown */
 [data-testid="stAppViewContainer"] h1,
 [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3,
 [data-testid="stAppViewContainer"] h4,
+[data-testid="stAppViewContainer"] h5,
+[data-testid="stAppViewContainer"] h6,
 [data-testid="stAppViewContainer"] p,
-[data-testid="stAppViewContainer"] span,
+[data-testid="stAppViewContainer"] li,
 [data-testid="stAppViewContainer"] label,
-[data-testid="stAppViewContainer"] .stMarkdown {
-  color: var(--portal-text);
+[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"],
+[data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] * {
+  color: var(--portal-text) !important;
   transition: color 0.2s var(--ease-press);
 }
 
-[data-testid="stAppViewContainer"] .stCaption,
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],
+[data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] *,
 [data-testid="stAppViewContainer"] small {
-  color: var(--portal-text-muted);
+  color: var(--portal-text-muted) !important;
 }
 
-[data-testid="stSidebar"] {
+/* Sidebar */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div:first-child {
   background: var(--portal-sidebar-bg) !important;
   background-color: var(--portal-sidebar-fallback) !important;
   transition: background 0.28s var(--ease-3d);
 }
 
+/* Hero banner */
 .portal-hero {
-  background: var(--portal-hero-bg);
-  border: 1px solid var(--portal-hero-border);
-  border-top: 1.5px solid var(--portal-card-top-highlight);
-  border-radius: 16px;
-  padding: 1.15rem 1.4rem;
-  margin-bottom: 1.15rem;
-  box-shadow: var(--portal-card-shadow);
+  background: var(--portal-hero-bg) !important;
+  border: 1px solid var(--portal-hero-border) !important;
+  border-top: 1.5px solid var(--portal-card-top-highlight) !important;
+  border-radius: 16px !important;
+  padding: 1.15rem 1.4rem !important;
+  margin-bottom: 1.15rem !important;
+  box-shadow: var(--portal-card-shadow) !important;
   animation: portalPopIn 0.42s var(--ease-3d) both;
 }
 
+/* 3D pop-up card container */
 .portal-card-shell,
 [data-testid="stVerticalBlockBorderWrapper"] {
   background: var(--portal-card-bg) !important;
+  background-color: var(--portal-card-fallback) !important;
   border: 1px solid var(--portal-card-border) !important;
   border-top: 1.5px solid var(--portal-card-top-highlight) !important;
   border-left: 1.5px solid var(--portal-card-left-highlight) !important;
@@ -89,7 +103,7 @@ _SHARED_CSS = """
 }
 
 .portal-card-shell {
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.15rem !important;
 }
 
 .portal-card-shell:hover,
@@ -105,6 +119,7 @@ _SHARED_CSS = """
   box-shadow: var(--portal-card-active-shadow) !important;
 }
 
+/* Role / status pills */
 .portal-badge {
   display: inline-block;
   font-size: 0.72rem;
@@ -112,17 +127,19 @@ _SHARED_CSS = """
   letter-spacing: 0.03em;
   padding: 0.22rem 0.65rem;
   border-radius: 999px;
-  background: var(--portal-badge-bg);
-  color: var(--portal-badge-text);
-  border: 1px solid var(--portal-badge-border);
+  background: var(--portal-badge-bg) !important;
+  color: var(--portal-badge-text) !important;
+  border: 1px solid var(--portal-badge-border) !important;
   animation: badgePulse 3.2s ease-in-out infinite;
 }
 
+/* Buttons matching Sign Out soft sky-blue style */
 div.stButton > button,
 div.stDownloadButton > button,
 [data-testid="stBaseButton-secondary"],
 [data-testid="stBaseButton-primary"] {
   background: var(--portal-btn-bg) !important;
+  background-color: var(--portal-btn-fallback) !important;
   color: var(--portal-btn-text) !important;
   border: 1px solid var(--portal-btn-border) !important;
   border-radius: 12px !important;
@@ -162,6 +179,7 @@ div.stDownloadButton > button:active,
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
 }
 
+/* Dialog / modal pop-up */
 [data-testid="stDialog"] [role="dialog"] {
   background: var(--portal-card-bg) !important;
   border: 1px solid var(--portal-card-hover-border) !important;
@@ -197,7 +215,8 @@ _LIGHT_VARS = """
   --portal-text-muted: #334155;
 
   --portal-card-bg: linear-gradient(160deg, #FFFFFF 0%, #F4FAFF 100%);
-  --portal-card-border: rgba(2, 132, 199, 0.22);
+  --portal-card-fallback: #FFFFFF;
+  --portal-card-border: rgba(2, 132, 199, 0.24);
   --portal-card-top-highlight: rgba(255, 255, 255, 1.0);
   --portal-card-left-highlight: rgba(125, 211, 252, 0.85);
   --portal-card-hover-border: rgba(2, 132, 199, 0.62);
@@ -214,6 +233,7 @@ _LIGHT_VARS = """
       0 2px 4px rgba(2, 132, 199, 0.12);
 
   --portal-btn-bg: linear-gradient(180deg, #E8F3FC 0%, #DCECF9 100%);
+  --portal-btn-fallback: #E8F3FC;
   --portal-btn-hover-bg: linear-gradient(180deg, #DCECF9 0%, #C6E0F5 100%);
   --portal-btn-active-bg: linear-gradient(180deg, #C6E0F5 0%, #B4D5F0 100%);
   --portal-btn-text: #0F172A;
@@ -248,10 +268,11 @@ _DARK_VARS = """
   --portal-bg-fallback: #0B1120;
   --portal-sidebar-bg: linear-gradient(180deg, #090E1A 0%, #0F172A 100%);
   --portal-sidebar-fallback: #090E1A;
-  --portal-text: #F1F5F9;
+  --portal-text: #F8FAFC;
   --portal-text-muted: #CBD5E1;
 
   --portal-card-bg: linear-gradient(160deg, #162238 0%, #111A2E 100%);
+  --portal-card-fallback: #162238;
   --portal-card-border: rgba(56, 189, 248, 0.24);
   --portal-card-top-highlight: rgba(125, 211, 252, 0.45);
   --portal-card-left-highlight: rgba(56, 189, 248, 0.34);
@@ -269,9 +290,10 @@ _DARK_VARS = """
       0 2px 6px rgba(56, 189, 248, 0.14);
 
   --portal-btn-bg: linear-gradient(180deg, #1E3354 0%, #162640 100%);
+  --portal-btn-fallback: #1E3354;
   --portal-btn-hover-bg: linear-gradient(180deg, #25406A 0%, #1C3050 100%);
   --portal-btn-active-bg: linear-gradient(180deg, #162640 0%, #101C30 100%);
-  --portal-btn-text: #F1F5F9;
+  --portal-btn-text: #F8FAFC;
   --portal-btn-border: rgba(56, 189, 248, 0.38);
   --portal-btn-shadow:
       0 6px 14px rgba(0, 0, 0, 0.35),
