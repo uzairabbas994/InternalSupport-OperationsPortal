@@ -25,8 +25,8 @@ def run_policy_specialist(
     }
 
   context_block = "\n\n".join(
-      f"}]\n{m['text']}" for m in matches
-  )
+    f"[Source: {m['source']}]\n{m['text']}" for m in matches
+)
   system_prompt = (
       "You are the Policy Guidance Specialist. Answer strictly using the"
       " provided policy excerpts and cite sources inline. Do not invent"
