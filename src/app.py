@@ -12,7 +12,7 @@ from db.seed import seed_data
 from ui.cards_config import CARDS_BY_KEY
 from ui.dynamic_card_page import render_dynamic_card_page, render_role_cards_grid
 from agents.supervisor import run_supervisor
-
+from ui.theme_styles import apply_portal_styles
 
 def handle_card_agent(
     card_key: str, prompt: str, active_user: dict
