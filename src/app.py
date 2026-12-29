@@ -32,7 +32,7 @@ st.set_page_config(
     page_title="Enterprise AI Knowledge & Operations Portal", layout="wide"
 )
 
-apply_portal_styles(dark_mode=dark_mode)
+apply_portal_styles()
 
 def get_secret(name: str) -> str | None:
   val = st.secrets.get(name)
